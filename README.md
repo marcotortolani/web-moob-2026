@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Pantalla de carga
+
+Globo de puntos que rota mientras se encienden los países donde operamos y se trazan arcos entre ellos (~3 s). Código en `src/components/loading-screen/`.
+
+- **Cuándo se ve:** solo en la primera carga de cada pestaña, en cualquier ruta de `[locale]` (no en `/co-tyc` ni `/wrapped2026`). No se repite en navegaciones internas ni al recargar la misma pestaña. Con `prefers-reduced-motion` no se muestra.
+- **Cómo verla de nuevo:** abrir una pestaña nueva, o borrar la clave `moob-loader-played` de `sessionStorage` y recargar.
+- **Cómo saltarla:** clic, tap o `Esc` (funciona antes de que hidrate React). Pase lo que pase, a los 5 s se quita sola; sin JavaScript, a los ~4 s por CSS.
+- **Frames fijos (solo en desarrollo):** `?loader-at=<ms>` fuerza la pantalla y congela la animación en ese instante, por ejemplo `/es?loader-at=1300`.
+- **Animaciones de entrada:** las del hero de la home y el globo 3D esperan a que la pantalla de carga se vaya (`useLoaderDone()` de `use-loader-state.ts`).
+- **Países:** salen de `OPERATION_LOCATIONS` (`src/lib/countries.ts`), la misma lista que usa el globo 3D. El orden y los tiempos están en `loader-scripts.ts`.
+
 ## Rutas fuera de `[locale]`
 
 - `/wrapped2026` — Marketing Wrapped 2026, página interna del equipo (sin i18n, no indexada) en `src/app/wrapped2026/`.

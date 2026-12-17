@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useState, useEffect } from 'react'
+import { useLoaderDone } from '@/components/loading-screen/use-loader-state'
 
 // Fallback: a simple mint circle that matches the globe's inner area
 function GlobeFallback() {
@@ -26,7 +27,12 @@ export function LazyDottedGlobe() {
   // navegador esté idle tras la carga inicial (post-LCP): hasta entonces se ve el
   // GlobeFallback y, como el globo tiene animación de aparición, no se nota.
   const [mount, setMount] = useState(false)
+  // Mientras la pantalla de carga está en pantalla no montamos el globo: su
+  // aparición quedaría tapada y la evaluación de Three.js trabaría la animación
+  // del loader. Si el loader no se reproduce, `loaderDone` es `true` enseguida.
+  const loaderDone = useLoaderDone()
   useEffect(() => {
+    if (!loaderDone) return
     const w = window as typeof window & {
       requestIdleCallback?: (
         cb: () => void,
@@ -52,7 +58,7 @@ export function LazyDottedGlobe() {
       if (idleId !== undefined && w.cancelIdleCallback)
         w.cancelIdleCallback(idleId)
     }
-  }, [])
+  }, [loaderDone])
 
   return (
     <div className="absolute inset-0 ">

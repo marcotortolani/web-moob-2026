@@ -94,6 +94,12 @@
     "subtitle": "Aqui chegamos com nossas operações",
     "more": "+20 mais"
   },
+  "Loader": {
+    "Connecting": "Conectando",
+    "Operations around the world": "Operações no mundo todo",
+    "Tap to skip": "Toque para pular",
+    "Click or press Esc to skip": "Clique ou Esc para pular"
+  },
   "Brands": {
     "title": "Marcas que confiam em nós"
   },

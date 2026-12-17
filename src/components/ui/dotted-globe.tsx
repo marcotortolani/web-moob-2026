@@ -5,38 +5,22 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import landCoords from '@/data/globe-land-coordinates.json'
+import { OPERATION_LOCATIONS } from '@/lib/countries'
 
 const GLOBE_RADIUS = 1.8
 const PIN_RADIUS = 0.035
 const MINT = '#40b09d'
 
-// — Pin data: [city, country, flag emoji, lat, lng] —
-const PINS: [string, string, string, number, number][] = [
-  // América del Sur
-  ['Buenos Aires', 'Argentina',  '🇦🇷', -34.60, -61.00],
-  ['Brasilia',     'Brasil',     '🇧🇷', -15.78, -47.93],
-  ['Bogotá',       'Colombia',   '🇨🇴',   4.71, -74.07],
-  ['Lima',         'Perú',       '🇵🇪', -12.05, -77.04],
-  ['Santiago',     'Chile',      '🇨🇱', -33.45, -70.67],
-  ['Caracas',      'Venezuela',  '🇻🇪',  10.49, -66.88],
-  ['Montevideo',   'Uruguay',    '🇺🇾', -34.90, -55.19],
-  ['Quito',        'Ecuador',    '🇪🇨',  -0.22, -78.51],
-  ['La Paz',       'Bolivia',    '🇧🇴', -16.50, -68.15],
-  ['Asunción',     'Paraguay',   '🇵🇾', -25.28, -57.63],
-  // América del Norte
-  ['Ciudad de México', 'México', '🇲🇽',  19.43, -99.13],
-  // Europa
-  ['Madrid',    'España',    '🇪🇸', 40.42,  -3.70],
-  ['Lisboa',    'Portugal',  '🇵🇹', 38.72,  -9.14],
-  // África
-  ['Abuja',    'Nigeria',     '🇳🇬',  9.07,   7.40],
-  ['Accra',    'Ghana',       '🇬🇭',  5.56,  -0.20],
-  ['Lusaka',   'Zambia',      '🇿🇲', -15.42, 28.28],
-  ['Nairobi',  'Kenia',       '🇰🇪',  -1.29, 36.82],
-  ['Maputo',   'Mozambique',  '🇲🇿', -25.97, 32.59],
-  // Asia / Medio Oriente
-  ['Abu Dhabi', 'UAE',        '🇦🇪', 24.47, 54.37],
-]
+// — Pin data: [city, country, flag emoji, lat, lng] — fuente única en
+// `OPERATION_LOCATIONS` (también la usa la pantalla de carga).
+const PINS: [string, string, string, number, number][] =
+  OPERATION_LOCATIONS.map(({ city, country, flag, lat, lng }) => [
+    city,
+    country,
+    flag,
+    lat,
+    lng,
+  ])
 
 // Ease out with overshoot (mirrors cubic-bezier [0.34, 1.56, 0.64, 1])
 function easeOutBack(t: number): number {

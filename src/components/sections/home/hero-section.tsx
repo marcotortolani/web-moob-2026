@@ -7,6 +7,7 @@ import Image from 'next/image'
 import { useTranslations, useLocale } from 'next-intl'
 import { LazyDottedGlobe } from '@/components/ui/dotted-globe-lazy'
 import Link from 'next/link'
+import { useLoaderDone } from '@/components/loading-screen/use-loader-state'
 
 type Locale = 'es' | 'en' | 'pt'
 
@@ -78,6 +79,9 @@ const lineVariants: Variants = {
 
 export function HeroSection({ locale = 'es' }: { locale?: Locale }) {
   const t = useTranslations('Hero')
+  // Las animaciones de entrada arrancan recién cuando la pantalla de carga se
+  // fue (si no se reproduce, es `true` desde el primer render post-hidratación).
+  const loaderDone = useLoaderDone()
   const [videoReady, setVideoReady] = useState(false)
   const [reelOpen, setReelOpen] = useState(false)
   // El video de fondo pesa ~9.5MB. Lo montamos recién cuando el navegador está
@@ -152,7 +156,7 @@ export function HeroSection({ locale = 'es' }: { locale?: Locale }) {
             <motion.div
               variants={containerVariants}
               initial="hidden"
-              animate="visible"
+              animate={loaderDone ? 'visible' : 'hidden'}
             >
               {heroLines.map((line) => {
                 const word = 'word' in line ? line.word : t(line.wordKey)
@@ -182,7 +186,7 @@ export function HeroSection({ locale = 'es' }: { locale?: Locale }) {
             {/* CTA "mira nuestro reel" */}
             <motion.button
               initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={loaderDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.5, delay: 1.4 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
@@ -205,11 +209,11 @@ export function HeroSection({ locale = 'es' }: { locale?: Locale }) {
           {/* Globe — mobile below text, desktop right side */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: loaderDone ? 1 : 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
             className="z-50 flex items-center justify-center -translate-y-14 md:translate-y-0 xl:translate-y-60 xl:translate-x-10 2xl:translate-y-48 2xl:translate-x-36"
           >
-            <GlobeDecoration />
+            <GlobeDecoration loaderDone={loaderDone} />
           </motion.div>
         </div>
         <ReelModal
@@ -305,6 +309,7 @@ function ReelModal({
 
 function NavCategories() {
   const t = useTranslations('Hero')
+  const loaderDone = useLoaderDone()
   const items = [
     {
       label: t('exclusive content'),
@@ -336,7 +341,7 @@ function NavCategories() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      animate={loaderDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ delay: 1.6, duration: 0.6 }}
       className="w-full md:max-w-none flex justify-between md:justify-evenly mx-auto gap-1 min-[375px]:gap-2 md:gap-6 lg:gap-8 mt-8 md:mt-24 md:-mb-20 overflow-x-hidden pb-1 scrollbar-none"
     >
@@ -425,7 +430,7 @@ function orbitPosition(t: number, radius = 170): { x: number; y: number } {
   }
 }
 
-function GlobeDecoration() {
+function GlobeDecoration({ loaderDone }: { loaderDone: boolean }) {
   const t = useTranslations('Hero')
   const locale = useLocale()
   const off = ORBIT_OFFSETS[locale as Locale] ?? ORBIT_OFFSETS.es
@@ -438,7 +443,9 @@ function GlobeDecoration() {
       {/* Spinning orbit layer — text ring + flag circles rotate together */}
       <motion.div
         initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
+        animate={
+          loaderDone ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }
+        }
         transition={{ duration: 0.8, delay: 1.5, ease: 'easeOut' }}
         className="absolute inset-0 animate-spin-slow pointer-events-none"
         style={{ animationDuration: '30s' }}

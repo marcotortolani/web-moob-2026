@@ -201,6 +201,47 @@ export const COUNTRIES: Country[] = [
   { code: 'ZW', name: 'Zimbabue', flag: '🇿🇼' },
 ]
 
+/**
+ * Países donde Media Moob tiene operaciones, con la ciudad/coordenada que marca
+ * cada pin. Fuente única para el globo 3D (`dotted-globe.tsx`) y la pantalla de
+ * carga (`components/loading-screen`). `iso` = ISO 3166-1 alpha-2.
+ */
+export interface OperationLocation {
+  city: string
+  country: string
+  flag: string
+  iso: string
+  lat: number
+  lng: number
+}
+
+export const OPERATION_LOCATIONS: OperationLocation[] = [
+  // América del Sur
+  { city: 'Buenos Aires', country: 'Argentina', flag: '🇦🇷', iso: 'AR', lat: -34.6, lng: -61.0 },
+  { city: 'Brasilia', country: 'Brasil', flag: '🇧🇷', iso: 'BR', lat: -15.78, lng: -47.93 },
+  { city: 'Bogotá', country: 'Colombia', flag: '🇨🇴', iso: 'CO', lat: 4.71, lng: -74.07 },
+  { city: 'Lima', country: 'Perú', flag: '🇵🇪', iso: 'PE', lat: -12.05, lng: -77.04 },
+  { city: 'Santiago', country: 'Chile', flag: '🇨🇱', iso: 'CL', lat: -33.45, lng: -70.67 },
+  { city: 'Caracas', country: 'Venezuela', flag: '🇻🇪', iso: 'VE', lat: 10.49, lng: -66.88 },
+  { city: 'Montevideo', country: 'Uruguay', flag: '🇺🇾', iso: 'UY', lat: -34.9, lng: -55.19 },
+  { city: 'Quito', country: 'Ecuador', flag: '🇪🇨', iso: 'EC', lat: -0.22, lng: -78.51 },
+  { city: 'La Paz', country: 'Bolivia', flag: '🇧🇴', iso: 'BO', lat: -16.5, lng: -68.15 },
+  { city: 'Asunción', country: 'Paraguay', flag: '🇵🇾', iso: 'PY', lat: -25.28, lng: -57.63 },
+  // América del Norte
+  { city: 'Ciudad de México', country: 'México', flag: '🇲🇽', iso: 'MX', lat: 19.43, lng: -99.13 },
+  // Europa
+  { city: 'Madrid', country: 'España', flag: '🇪🇸', iso: 'ES', lat: 40.42, lng: -3.7 },
+  { city: 'Lisboa', country: 'Portugal', flag: '🇵🇹', iso: 'PT', lat: 38.72, lng: -9.14 },
+  // África
+  { city: 'Abuja', country: 'Nigeria', flag: '🇳🇬', iso: 'NG', lat: 9.07, lng: 7.4 },
+  { city: 'Accra', country: 'Ghana', flag: '🇬🇭', iso: 'GH', lat: 5.56, lng: -0.2 },
+  { city: 'Lusaka', country: 'Zambia', flag: '🇿🇲', iso: 'ZM', lat: -15.42, lng: 28.28 },
+  { city: 'Nairobi', country: 'Kenia', flag: '🇰🇪', iso: 'KE', lat: -1.29, lng: 36.82 },
+  { city: 'Maputo', country: 'Mozambique', flag: '🇲🇿', iso: 'MZ', lat: -25.97, lng: 32.59 },
+  // Asia / Medio Oriente
+  { city: 'Abu Dhabi', country: 'UAE', flag: '🇦🇪', iso: 'AE', lat: 24.47, lng: 54.37 },
+]
+
 export function formatCountry(code?: string | null): string | undefined {
   if (!code) return undefined
   const upper = code.toUpperCase()

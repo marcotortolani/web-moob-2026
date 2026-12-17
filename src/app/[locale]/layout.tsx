@@ -10,6 +10,11 @@ import { Footer } from '@/components/layout/footer'
 import { Toaster } from '@/components/ui/sonner'
 import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_URL } from '@/lib/seo'
+import { LoadingScreen } from '@/components/loading-screen/loading-screen'
+import {
+  getLoaderEngineScript,
+  getLoaderHeadScript,
+} from '@/components/loading-screen/loader-scripts'
 import { version } from '../../../package.json'
 
 const poppins = Poppins({
@@ -94,14 +99,37 @@ export default async function RootLayout({
     notFound()
   }
   setRequestLocale(locale)
+  const tLoader = await getTranslations({ locale, namespace: 'Loader' })
 
   return (
+    // suppressHydrationWarning: el boot script de la pantalla de carga pone
+    // `data-loader` en <html> antes de hidratar.
     <html
       lang={locale}
       data-scroll-behavior="smooth"
       className={`${poppins.variable} ${bebasNeue.variable} ${geistMono.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Pantalla de carga: decide play/skip antes del primer paint. */}
+        <script dangerouslySetInnerHTML={{ __html: getLoaderHeadScript() }} />
+      </head>
       <body className="bg-background text-foreground min-h-screen flex flex-col">
+        {/* Primero en el body: la página nunca pinta antes que el overlay. */}
+        <LoadingScreen
+          labels={{
+            connecting: tLoader('Connecting'),
+            tapToSkip: tLoader('Tap to skip'),
+            clickToSkip: tLoader('Click or press Esc to skip'),
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: getLoaderEngineScript(locale, {
+              worldwide: tLoader('Operations around the world'),
+            }),
+          }}
+        />
         <JsonLd locale={locale} />
         <NextIntlClientProvider>
           <Header />
