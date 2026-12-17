@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { useForm, type Resolver } from 'react-hook-form'
+import { useForm, useWatch, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -42,7 +42,7 @@ export function JoinUsSection() {
     handleSubmit,
     reset,
     setValue,
-    watch,
+    control,
     formState: { errors },
   } = useForm<JoinUsClientFormData>({
     resolver: zodResolver(
@@ -50,8 +50,8 @@ export function JoinUsSection() {
     ) as unknown as Resolver<JoinUsClientFormData>,
   })
 
-  const countryValue = watch('country')
-  const cvValue = watch('cv')
+  const countryValue = useWatch({ control, name: 'country' })
+  const cvValue = useWatch({ control, name: 'cv' })
 
   const handleFiles = (files: FileList | null) => {
     const file = files?.[0]
@@ -188,7 +188,9 @@ export function JoinUsSection() {
                 </div>
               )}
               <form
-                onSubmit={handleSubmit(onSubmit)}
+                // Build the submit handler on submit, not during render: onSubmit
+                // resets the file input through a ref (react-hooks/refs).
+                onSubmit={(e) => handleSubmit(onSubmit)(e)}
                 noValidate
                 className="flex flex-col gap-5"
               >

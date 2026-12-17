@@ -61,27 +61,32 @@ export function CountryCombobox({
     )
   }, [search, localized])
 
+  // Closing always clears the search, so the next open starts fresh. It is done
+  // where the menu closes instead of in an effect (no extra render).
+  const closeMenu = React.useCallback(() => {
+    setOpen(false)
+    setSearch('')
+  }, [])
+
   React.useEffect(() => {
-    if (open) {
-      setTimeout(() => searchRef.current?.focus(), 10)
-    } else {
-      setSearch('')
-    }
+    if (!open) return
+    const id = setTimeout(() => searchRef.current?.focus(), 10)
+    return () => clearTimeout(id)
   }, [open])
 
   React.useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false)
+        closeMenu()
       }
     }
     if (open) document.addEventListener('mousedown', handleOutside)
     return () => document.removeEventListener('mousedown', handleOutside)
-  }, [open])
+  }, [open, closeMenu])
 
   const handleSelect = (country: Country) => {
     onChange(country.code)
-    setOpen(false)
+    closeMenu()
   }
 
   const handleClear = (e: React.MouseEvent) => {
@@ -94,7 +99,7 @@ export function CountryCombobox({
       <button
         type="button"
         disabled={disabled}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? closeMenu() : setOpen(true))}
         className={cn(
           'flex h-10 w-full items-center justify-between rounded-lg border border-input bg-surface px-3 py-2 text-sm transition-colors',
           'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:border-ring',

@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { useForm, type Resolver } from 'react-hook-form'
+import { useForm, useWatch, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, AnimatePresence } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -37,14 +37,14 @@ export function ContactSection() {
     handleSubmit,
     reset,
     setValue,
-    watch,
+    control,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(schema) as unknown as Resolver<ContactFormData>,
   })
 
-  const countryValue = watch('country')
-  const messageValue = watch('message') ?? ''
+  const countryValue = useWatch({ control, name: 'country' })
+  const messageValue = useWatch({ control, name: 'message' }) ?? ''
   const messageCount = messageValue.length
   const MESSAGE_MAX = 500
 
