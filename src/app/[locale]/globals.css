@@ -180,6 +180,12 @@ html[data-loader='skipping'] {
 }
 .moob-loader[data-phase='finale'] .moob-loader__status {
   color: var(--color-mint-light);
+  /* The closing line is longer than a country name: let it wrap instead of
+     truncating it on narrow phones. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.05;
 }
 .moob-loader__bar {
   transform: scaleX(0);
