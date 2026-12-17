@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Nueva ruta `/wrapped2026`: el Marketing Wrapped 2026 que armó Lean (resumen del año del equipo de marketing en formato stories), portado de su HTML standalone a Next. Página interna del equipo — vive fuera del árbol `[locale]`, sin i18n ni navegación del sitio, y no se indexa.
+
+### Added
+
+- **`src/app/wrapped2026/`** — ruta standalone con root layout propio (`<html>`/`<body>` independientes, sin `globals.css`). Las 18 placas, colores, animaciones, copy y comportamiento son los del original: avance automático con barra de progreso por placa, revelado circular desde el punto de toque, tocar a la izquierda (30%) vuelve y a la derecha avanza, mantener presionado pausa, botón de pausa, flechas ←/→ y barra espaciadora, contadores animados y "Volver a ver" al final. El `<script>` inline se portó a componentes de React (`WrappedPlayer`, `CountUp`) y el CSS a `wrapped.module.css` (scopeado a la ruta). Fuentes Anton y Bricolage Grotesque (ejes `opsz` y `wdth`) con `next/font/google`. Metadata con `robots: { index: false, follow: false }` y canonical manual (no se agrega a `sitemap.ts`)
+- **`public/wrapped2026/`** — 29 fotos del equipo y eventos + logo, convertidas a WebP (calidad 80, máximo 2× su tamaño renderizado; los retratos mantienen transparencia): de ~12 MB a ~0,8 MB. Se sirven con `next/image`
+
+### Changed
+
+- **`src/proxy.ts`** — el matcher del middleware de i18n excluye `wrapped2026` además de `api` y `co-tyc`, para que la ruta no reciba el redirect a `/{locale}/wrapped2026`
+
 ## [1.0.13] — 2026-07-30
 
 Nueva ruta `/co-tyc`: página de Términos y Condiciones para los servicios de suscripción SMS de Media Moob Colombia S.A. operados sobre Claro Colombia. No forma parte del sitio institucional — vive fuera del árbol `[locale]`, sin i18n ni navegación del sitio, y no se indexa.

@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Rutas fuera de `[locale]`
+
+- `/wrapped2026` — Marketing Wrapped 2026, página interna del equipo (sin i18n, no indexada) en `src/app/wrapped2026/`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
