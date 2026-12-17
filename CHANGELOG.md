@@ -6,6 +6,22 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.16] — 2026-12-17
+
+Pantalla de carga del sitio: un globo de puntos que gira mientras se conectan, uno a uno, los países donde opera Media Moob, para transmitir que conectamos países y operamos en todo el mundo.
+
+### Added
+
+- **`src/components/loading-screen/`** — pantalla de carga de la primera visita de cada pestaña en todas las rutas de `[locale]` (no en `/co-tyc` ni `/wrapped2026`). Globo de puntos menta dibujado en un canvas 2D (sin three.js, para que aparezca al instante) con la misma grilla de tierra del globo 3D; los 19 países de operación se encienden en tandas unidos por arcos, con "Conectando" + nombre del país (en el idioma del sitio vía `Intl.DisplayNames`), un porcentaje que avanza a tirones y un final con "Operaciones en todo el mundo", destello y zoom. Dura ~3 s
+- **Script inline en `<head>`** — decide antes del primer pintado si se muestra (una vez por pestaña con `sessionStorage`, nunca con `prefers-reduced-motion`), escucha Escape y click/toque para saltearla aun antes de hidratar y la corta a los 5 s pase lo que pase. Sin JavaScript, el CSS la oculta a los ~4 s
+- **`messages/{es,en,pt}.json`** — grupo `Loader` (conectando, operaciones en todo el mundo, avisos para saltear)
+- **`?loader-at=<ms>`** — solo en desarrollo: congela la pantalla de carga en ese momento para revisar o capturar un fotograma
+
+### Changed
+
+- **`src/components/sections/home/hero-section.tsx`** y **`src/components/ui/dotted-globe-lazy.tsx`** — las animaciones de entrada del hero y el montaje del globo 3D esperan a que termine la pantalla de carga (hook `useLoaderDone`); si no se muestra, todo arranca como antes
+- **`src/lib/countries.ts`** — nueva lista `OPERATION_LOCATIONS` (los mismos pines del globo, con código ISO), compartida por el globo 3D y la pantalla de carga
+
 ## [1.0.15] — 2026-12-17
 
 Fixes de los formularios de contacto y de "Sumate" para que `pnpm lint` pase sin errores ni warnings con las reglas de React Compiler.
