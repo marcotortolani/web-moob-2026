@@ -324,7 +324,31 @@
   position: relative;
 }
 
+/* The logo is thin white strokes on transparent, which reads dim on the dark
+   first slide. Show it as an ink stamp on a lime tile, like the 2026 tiles:
+   the image keeps the layout and the accessible name, and the ::after layer
+   paints it in ink through a mask. */
+.logo-png-box {
+  background: var(--lime);
+  border-radius: calc(var(--u) * 2.2);
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 3);
+  transform: rotate(-3deg);
+  box-shadow: 0 calc(var(--u) * 1) 0 var(--sun);
+  margin-bottom: calc(var(--u) * 2);
+}
+
+.logo-png-box::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 2.2) calc(var(--u) * 3);
+  background: var(--ink);
+  -webkit-mask: url('/wrapped2026/logo-media-moob.webp') center / contain
+    no-repeat;
+  mask: url('/wrapped2026/logo-media-moob.webp') center / contain no-repeat;
+}
+
 .logo-png-box .logo-png {
+  opacity: 0;
   max-width: 100%;
   max-height: calc(var(--u) * 18);
   width: auto;
