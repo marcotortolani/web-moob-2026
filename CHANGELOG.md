@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.14] — 2026-12-17
+
 Nueva ruta `/wrapped2026`: el Marketing Wrapped 2026 que armó Lean (resumen del año del equipo de marketing en formato stories), portado de su HTML standalone a Next. Página interna del equipo — vive fuera del árbol `[locale]`, sin i18n ni navegación del sitio, y no se indexa.
 
 ### Added
@@ -15,6 +17,7 @@ Nueva ruta `/wrapped2026`: el Marketing Wrapped 2026 que armó Lean (resumen del
 
 ### Changed
 
+- **Logo de Media Moob en la portada del Wrapped** — en tinta sobre un recuadro lima inclinado (como las placas del 2026) en lugar de blanco fino, para que resalte sobre el fondo oscuro. El original de Lean apuntaba a un `.jpg` inexistente y mostraba el texto "MEDIA MOOB"
 - **`src/proxy.ts`** — el matcher del middleware de i18n excluye `wrapped2026` además de `api` y `co-tyc`, para que la ruta no reciba el redirect a `/{locale}/wrapped2026`
 
 ## [1.0.13] — 2026-07-30
