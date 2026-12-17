@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.15] — 2026-12-17
+
+Fixes de los formularios de contacto y de "Sumate" para que `pnpm lint` pase sin errores ni warnings con las reglas de React Compiler.
+
+### Fixed
+
+- **`src/components/ui/country-combobox.tsx`** — la búsqueda del selector de país se limpiaba con `setState` dentro de un `useEffect` al cerrarse (`react-hooks/set-state-in-effect`). Ahora se limpia en `closeMenu()`, el mismo lugar donde se cierra (click afuera, selección o botón), y el foco al abrir usa un timeout con cleanup
+- **`src/components/sections/home/contact-section.tsx` y `src/components/sections/join-us/join-us-section.tsx`** — `watch()` de react-hook-form reemplazado por `useWatch({ control, name })`, compatible con React Compiler (warning "Use of incompatible library")
+- **`src/components/sections/join-us/join-us-section.tsx`** — el handler de envío se arma al enviar (`onSubmit={(e) => handleSubmit(onSubmit)(e)}`) y no durante el render, porque `onSubmit` limpia el input de CV a través de un ref (`react-hooks/refs`)
+
 ## [1.0.14] — 2026-12-17
 
 Nueva ruta `/wrapped2026`: el Marketing Wrapped 2026 que armó Lean (resumen del año del equipo de marketing en formato stories), portado de su HTML standalone a Next. Página interna del equipo — vive fuera del árbol `[locale]`, sin i18n ni navegación del sitio, y no se indexa.
